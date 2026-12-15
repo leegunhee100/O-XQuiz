@@ -1,0 +1,7 @@
+관리자 아이디 : root
+관리자 비밀번호 : admin
+
+DB 생성 : 
+CREATE DATABASE oxquiz
+DEFAULT CHARACTER SET utf8mb4
+COLLATE utf8mb4_unicode_ci;
