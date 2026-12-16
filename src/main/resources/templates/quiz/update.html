@@ -1,1 +1,25 @@
-<!DOCTYPE html><html lang="ko" xmlns:th="http://www.thymeleaf.org"><head><meta charset="UTF-8"><title>문제 수정</title><link rel="stylesheet" th:href="@{/css/style.css}"></head><body><main class="box"><h1>문제 수정</h1><form method="post" th:action="@{/admin/quiz/update}"><input type="hidden" name="id" th:value="${quiz.id}"><label>문제 내용</label><textarea name="content" th:text="${quiz.content}" required></textarea><label>정답</label><select name="answer"><option value="true" th:selected="${quiz.answer}">O</option><option value="false" th:selected="${!quiz.answer}">X</option></select><button>수정 완료</button></form><a th:href="@{/admin/quiz}">목록</a></main></body></html>
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>문제 수정</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<main class="box">
+    <h1>문제 수정</h1>
+    <form method="post" th:action="@{/admin/quiz/update}">
+        <input type="hidden" name="id" th:value="${quiz.id}">
+        <label>문제 내용</label>
+        <textarea name="content" th:text="${quiz.content}" required></textarea>
+        <label>정답</label>
+        <select name="answer">
+            <option value="true" th:selected="${quiz.answer}">O</option>
+            <option value="false" th:selected="${!quiz.answer}">X</option>
+        </select>
+        <button>수정 완료</button>
+    </form>
+    <a th:href="@{/admin/quiz}">목록</a>
+</main>
+</body>
+</html>

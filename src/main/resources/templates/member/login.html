@@ -1,1 +1,23 @@
-<!DOCTYPE html><html lang="ko" xmlns:th="http://www.thymeleaf.org"><head><meta charset="UTF-8"><title>로그인</title><link rel="stylesheet" th:href="@{/css/style.css}"></head><body><main class="box"><h1>로그인</h1><p class="error" th:text="${error}"></p><p th:text="${message}"></p><form method="post" th:action="@{/member/login}"><label>아이디</label><input name="loginId" required><label>비밀번호</label><input type="password" name="password" required><button>로그인</button></form><a th:href="@{/member/join}">회원가입</a></main></body></html>
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>로그인</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<main class="box">
+    <h1>로그인</h1>
+    <p class="error" th:text="${error}"></p>
+    <p th:text="${message}"></p>
+    <form method="post" th:action="@{/member/login}">
+        <label>아이디</label>
+        <input name="loginId" required>
+        <label>비밀번호</label>
+        <input type="password" name="password" required>
+        <button>로그인</button>
+    </form>
+    <a th:href="@{/member/join}">회원가입</a>
+</main>
+</body>
+</html>

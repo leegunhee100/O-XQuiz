@@ -1,1 +1,17 @@
-<!DOCTYPE html><html lang="ko" xmlns:th="http://www.thymeleaf.org"><head><meta charset="UTF-8"><title>퀴즈 결과</title><link rel="stylesheet" th:href="@{/css/style.css}"></head><body><main class="box"><h1>퀴즈 결과</h1><h2 th:if="${correct}" class="good">정답입니다!</h2><h2 th:unless="${correct}" class="error">오답입니다.</h2><a class="btn" th:href="@{/quiz/play}">다음 문제</a><a th:href="@{/member/my-page}">마이페이지</a></main></body></html>
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>퀴즈 결과</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<main class="box">
+    <h1>퀴즈 결과</h1>
+    <h2 th:if="${correct}" class="good">정답입니다!</h2>
+    <h2 th:unless="${correct}" class="error">오답입니다.</h2>
+    <a class="btn" th:href="@{/quiz/play}">다음 문제</a>
+    <a th:href="@{/member/my-page}">마이페이지</a>
+</main>
+</body>
+</html>
