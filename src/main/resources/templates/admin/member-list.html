@@ -1,1 +1,42 @@
-<!DOCTYPE html><html lang="ko" xmlns:th="http://www.thymeleaf.org"><head><meta charset="UTF-8"><title>회원 관리</title><link rel="stylesheet" th:href="@{/css/style.css}"></head><body><main class="wide"><h1>회원 승인 관리</h1><p th:text="${message}"></p><p class="error" th:text="${error}"></p><table><tr><th>ID</th><th>아이디</th><th>권한</th><th>상태</th><th>관리</th></tr><tr th:each="m : ${members}"><td th:text="${m.id}"></td><td th:text="${m.loginId}"></td><td th:text="${m.role}"></td><td th:text="${m.status}"></td><td><form class="inline" method="post" th:action="@{/admin/member/approve}" th:if="${m.status.name() == 'PENDING'}"><input type="hidden" name="id" th:value="${m.id}"><button>승인</button></form><form class="inline" method="post" th:action="@{/admin/member/password}"><input type="hidden" name="id" th:value="${m.id}"><input name="password" placeholder="새 비밀번호" required><button>비밀번호 변경</button></form></td></tr></table><a th:href="@{/admin/quiz}">문제 관리</a></main></body></html>
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>회원 관리</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<main class="wide">
+    <h1>회원 승인 관리</h1>
+    <p th:text="${message}"></p>
+    <p class="error" th:text="${error}"></p>
+    <table>
+        <tr>
+            <th>ID</th>
+            <th>아이디</th>
+            <th>권한</th>
+            <th>상태</th>
+            <th>관리</th>
+        </tr>
+        <tr th:each="m : ${members}">
+            <td th:text="${m.id}"></td>
+            <td th:text="${m.loginId}"></td>
+            \<td th:text="${m.role}"></td>
+            <td th:text="${m.status}"></td>
+            <td>
+                <form class="inline" method="post" th:action="@{/admin/member/approve}" th:if="${m.status.name() == 'PENDING'}">
+                    <input type="hidden" name="id" th:value="${m.id}">
+                    <button>승인</button>
+                </form>
+                <form class="inline" method="post" th:action="@{/admin/member/password}">
+                    <input type="hidden" name="id" th:value="${m.id}">
+                    <input name="password" placeholder="새 비밀번호" required>
+                    <button>비밀번호 변경</button>
+                </form>
+            </td>
+        </tr>
+    </table>
+    <a th:href="@{/admin/quiz}">문제 관리</a>
+</main>
+</body>
+</html>
