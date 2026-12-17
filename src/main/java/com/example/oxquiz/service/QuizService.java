@@ -11,19 +11,17 @@ import org.springframework.web.server.ResponseStatusException;
 
 import java.util.List;
 
+// 퀴즈 등록, 조회, 수정, 삭제, 랜덤 출제, 정답 확인을 담당하는 서비스입니다.
 @Service
 @RequiredArgsConstructor
 @Transactional
-
-    // 퀴즈 목록/등록/수정/삭제/랜덤 출제/정답 확인을 담당합니다.
-
 public class QuizService {
 
     private final QuizRepository quizRepository;
 
-    // 문제 내용과 정답을 이용해 새 문제를 등록합니다.
-
+    // 문제 등록
     public QuizDto createQuiz(QuizDto dto) {
+
         validateContent(dto.content());
 
         Quiz quiz = new Quiz(
@@ -35,27 +33,28 @@ public class QuizService {
         return toDto(quizRepository.save(quiz));
     }
 
-    // 관리자가 전체 퀴즈 목록을 조회합니다.
-
+    // 전체 문제 목록 조회
     @Transactional(readOnly = true)
     public List<QuizDto> getAllQuizzes() {
+
         return quizRepository.findAll()
                 .stream()
                 .map(this::toDto)
                 .toList();
     }
 
-    // 관리자가 문제 ID로 특정 퀴즈를 조회합니다.
-
+    // 문제 하나 조회
     @Transactional(readOnly = true)
     public QuizDto getQuiz(Long id) {
+
         Quiz quiz = findQuiz(id);
+
         return toDto(quiz);
     }
 
-    // 기존 퀴즈의 내용을 수정합니다.
-
+    // 문제 수정
     public QuizDto updateQuiz(Long id, QuizDto dto) {
+
         validateContent(dto.content());
 
         Quiz quiz = findQuiz(id);
@@ -69,30 +68,43 @@ public class QuizService {
         return toDto(quiz);
     }
 
-    // 전달받은 문제 ID에 해당하는 문제를 삭제합니다.
-
+    // 문제 삭제
     public void deleteQuiz(Long id) {
+
         Quiz quiz = findQuiz(id);
+
         quizRepository.delete(quiz);
     }
 
-    // 저장된 퀴즈 중 하나를 무작위로 출제합니다.
-
+    // 랜덤 퀴즈 출제
+    // 문제가 없으면 null을 반환합니다.
     @Transactional(readOnly = true)
-    public QuizDto getRandomQuiz() {
-        Quiz quiz = quizRepository.findRandomQuiz()
-                .orElseThrow(() -> new ResponseStatusException(
-                        HttpStatus.NOT_FOUND,
-                        "등록된 퀴즈 문제가 없습니다."
-                ));
+    public QuizDto.QuestionOnly getRandomQuiz() {
 
-        return toDto(quiz);
+        Quiz quiz = quizRepository.findRandomQuiz()
+                .orElse(null);
+
+        // 출제할 문제가 없는 경우
+        if (quiz == null) {
+            return null;
+        }
+
+        // 문제 ID와 내용만 전달합니다.
+        // 정답은 참여자에게 노출하지 않습니다.
+        return new QuizDto.QuestionOnly(
+                quiz.getId(),
+                quiz.getQuestion()
+        );
     }
 
-    // 사용자가 선택한 답과 DB의 정답을 비교합니다.
-
+    // 정답 확인
     @Transactional(readOnly = true)
-    public boolean checkAnswer(Long id, Boolean userAnswer) {
+    public QuizDto.AnswerResult checkAnswer(
+            Long id,
+            Boolean userAnswer
+    ) {
+
+        // 답안을 선택하지 않은 경우
         if (userAnswer == null) {
             throw new ResponseStatusException(
                     HttpStatus.BAD_REQUEST,
@@ -102,22 +114,18 @@ public class QuizService {
 
         Quiz quiz = findQuiz(id);
 
-        return quiz.getAnswer().equals(userAnswer);
+        // 사용자의 답과 DB에 저장된 정답 비교
+        boolean correct = quiz.getAnswer().equals(userAnswer);
+
+        return new QuizDto.AnswerResult(
+                correct,
+                quiz.getExplanation()
+        );
     }
 
-    // 문제 번호로 퀴즈를 찾습니다.
-
-    private Quiz findQuiz(Long id) {
-        return quizRepository.findById(id)
-                .orElseThrow(() -> new ResponseStatusException(
-                        HttpStatus.NOT_FOUND,
-                        "해당 퀴즈를 찾을 수 없습니다."
-                ));
-    }
-
-    // 문제 내용이 비어 있는지 검사합니다.
-
+    // 문제 내용 검사
     private void validateContent(String content) {
+
         if (content == null || content.isBlank()) {
             throw new ResponseStatusException(
                     HttpStatus.BAD_REQUEST,
@@ -126,9 +134,19 @@ public class QuizService {
         }
     }
 
-    // 퀴즈 엔티티를 화면 전달용 DTO로 변환합니다.
+    // 문제 ID로 퀴즈 찾기
+    private Quiz findQuiz(Long id) {
 
+        return quizRepository.findById(id)
+                .orElseThrow(() -> new ResponseStatusException(
+                        HttpStatus.NOT_FOUND,
+                        "해당 퀴즈를 찾을 수 없습니다."
+                ));
+    }
+
+    // Entity를 DTO로 변환
     private QuizDto toDto(Quiz quiz) {
+
         return new QuizDto(
                 quiz.getId(),
                 quiz.getQuestion(),
