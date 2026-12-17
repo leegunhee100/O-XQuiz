@@ -10,85 +10,89 @@ import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.server.ResponseStatusException;
 
 import java.util.List;
-import java.util.concurrent.ThreadLocalRandom;
 
 @Service
 @RequiredArgsConstructor
 @Transactional
+
+    // 퀴즈 목록/등록/수정/삭제/랜덤 출제/정답 확인을 담당합니다.
+
 public class QuizService {
 
     private final QuizRepository quizRepository;
 
-    // 문제 등록
+    // 문제 내용과 정답을 이용해 새 문제를 등록합니다.
+
     public QuizDto createQuiz(QuizDto dto) {
+        validateContent(dto.content());
+
         Quiz quiz = new Quiz(
-                dto.question(),
+                dto.content(),
                 dto.answer(),
-                dto.explanation()
+                null
         );
 
-        return QuizDto.from(quizRepository.save(quiz));
+        return toDto(quizRepository.save(quiz));
     }
 
-    // 전체 문제 목록 조회
+    // 관리자가 전체 퀴즈 목록을 조회합니다.
+
     @Transactional(readOnly = true)
     public List<QuizDto> getAllQuizzes() {
         return quizRepository.findAll()
                 .stream()
-                .map(QuizDto::from)
+                .map(this::toDto)
                 .toList();
     }
 
-    // 문제 하나 조회
+    // 관리자가 문제 ID로 특정 퀴즈를 조회합니다.
+
     @Transactional(readOnly = true)
     public QuizDto getQuiz(Long id) {
         Quiz quiz = findQuiz(id);
-        return QuizDto.from(quiz);
+        return toDto(quiz);
     }
 
-    // 문제 수정
+    // 기존 퀴즈의 내용을 수정합니다.
+
     public QuizDto updateQuiz(Long id, QuizDto dto) {
+        validateContent(dto.content());
+
         Quiz quiz = findQuiz(id);
 
         quiz.update(
-                dto.question(),
+                dto.content(),
                 dto.answer(),
-                dto.explanation()
+                quiz.getExplanation()
         );
 
-        return QuizDto.from(quiz);
+        return toDto(quiz);
     }
 
-    // 문제 삭제
+    // 전달받은 문제 ID에 해당하는 문제를 삭제합니다.
+
     public void deleteQuiz(Long id) {
         Quiz quiz = findQuiz(id);
         quizRepository.delete(quiz);
     }
 
-    // 랜덤 퀴즈 출제
+    // 저장된 퀴즈 중 하나를 무작위로 출제합니다.
+
     @Transactional(readOnly = true)
-    public QuizDto.QuestionOnly getRandomQuiz() {
-        List<Quiz> quizzes = quizRepository.findAll();
+    public QuizDto getRandomQuiz() {
+        Quiz quiz = quizRepository.findRandomQuiz()
+                .orElseThrow(() -> new ResponseStatusException(
+                        HttpStatus.NOT_FOUND,
+                        "등록된 퀴즈 문제가 없습니다."
+                ));
 
-        if (quizzes.isEmpty()) {
-            throw new ResponseStatusException(
-                    HttpStatus.NOT_FOUND,
-                    "등록된 퀴즈 문제가 없습니다."
-            );
-        }
-
-        int randomIndex = ThreadLocalRandom.current()
-                .nextInt(quizzes.size());
-
-        return QuizDto.QuestionOnly.from(quizzes.get(randomIndex));
+        return toDto(quiz);
     }
 
-    // 정답 확인
+    // 사용자가 선택한 답과 DB의 정답을 비교합니다.
+
     @Transactional(readOnly = true)
-    public QuizDto.AnswerResult checkAnswer(
-            Long id,
-            Boolean userAnswer
-    ) {
+    public boolean checkAnswer(Long id, Boolean userAnswer) {
         if (userAnswer == null) {
             throw new ResponseStatusException(
                     HttpStatus.BAD_REQUEST,
@@ -98,20 +102,40 @@ public class QuizService {
 
         Quiz quiz = findQuiz(id);
 
-        boolean correct = quiz.getAnswer().equals(userAnswer);
-
-        return new QuizDto.AnswerResult(
-                correct,
-                quiz.getExplanation()
-        );
+        return quiz.getAnswer().equals(userAnswer);
     }
 
-    // 문제 번호로 퀴즈 찾기
+    // 문제 번호로 퀴즈를 찾습니다.
+
     private Quiz findQuiz(Long id) {
         return quizRepository.findById(id)
                 .orElseThrow(() -> new ResponseStatusException(
                         HttpStatus.NOT_FOUND,
                         "해당 퀴즈를 찾을 수 없습니다."
                 ));
+    }
+
+    // 문제 내용이 비어 있는지 검사합니다.
+
+    private void validateContent(String content) {
+        if (content == null || content.isBlank()) {
+            throw new ResponseStatusException(
+                    HttpStatus.BAD_REQUEST,
+                    "문제 내용을 입력해 주세요."
+            );
+        }
+    }
+
+    // 퀴즈 엔티티를 화면 전달용 DTO로 변환합니다.
+
+    private QuizDto toDto(Quiz quiz) {
+        return new QuizDto(
+                quiz.getId(),
+                quiz.getQuestion(),
+                quiz.getAnswer(),
+                null,
+                quiz.getCreatedAt(),
+                quiz.getUpdatedAt()
+        );
     }
 }
