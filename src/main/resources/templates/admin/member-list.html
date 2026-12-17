@@ -21,7 +21,7 @@
         <tr th:each="m : ${members}">
             <td th:text="${m.id}"></td>
             <td th:text="${m.loginId}"></td>
-            \<td th:text="${m.role}"></td>
+            <td th:text="${m.role}"></td>
             <td th:text="${m.status}"></td>
             <td>
                 <form class="inline" method="post" th:action="@{/admin/member/approve}" th:if="${m.status.name() == 'PENDING'}">

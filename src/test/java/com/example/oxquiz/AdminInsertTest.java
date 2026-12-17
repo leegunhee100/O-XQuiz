@@ -15,7 +15,8 @@ class AdminInsertTest {
     @Autowired PasswordEncoder passwordEncoder;
     @Test void insertRootAdminOnce() {
         if (!memberRepository.existsByLoginId("root")) {
-            memberRepository.save(new Member("root", "admin", RoleType.ADMIN, MemberStatus.APPROVED, passwordEncoder));
+            memberRepository.save(
+                    new Member("root", "admin", RoleType.ADMIN, MemberStatus.APPROVED, passwordEncoder));
         }
     }
 }
