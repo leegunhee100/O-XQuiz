@@ -20,22 +20,15 @@ public class Quiz extends BaseEntity {
     private String question;
 
     // 문제의 정답입니다. true는 O, false는 X를 의미합니다.
-    @Column(nullable = false)
-    private Boolean answer;
-
-    // 문제 작성자입니다.
+    private boolean answer;
+    @Column(nullable = false, length = 50)
     private String writer;
 
-    // 정답 해설입니다.
-    @Column(length = 1000)
-    private String explanation;
-
     // 새 퀴즈를 등록할 때 사용하는 생성자입니다.
-    public Quiz(String question, Boolean answer, String writer, String explanation) {
+    public Quiz(String question, Boolean answer, String writer) {
         this.question = question;
         this.answer = answer;
         this.writer = writer;
-        this.explanation = explanation;
     }
 
     // 기존 퀴즈의 내용, 정답, 작성자를 수정합니다.
