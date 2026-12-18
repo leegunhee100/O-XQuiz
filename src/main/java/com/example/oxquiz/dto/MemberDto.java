@@ -16,8 +16,11 @@ import java.time.LocalDateTime;
 public class MemberDto {
     private Long id;
     private String loginId;
+    private String password;
     private RoleType role;
     private MemberStatus status;
+    private Integer answerTrue;
+    private Integer answerFalse;
     private LocalDateTime createdAt;
     private LocalDateTime updatedAt;
 
@@ -26,6 +29,7 @@ public class MemberDto {
         Member member = new Member();
         member.setId(dto.getId());
         member.setLoginId(dto.getLoginId());
+        member.setPassword(dto.getPassword());
         member.setRole(dto.getRole());
         member.setStatus(dto.getStatus());
         return member;
@@ -36,8 +40,11 @@ public class MemberDto {
         return new MemberDto(
                 member.getId(),
                 member.getLoginId(),
+                member.getPassword(),
                 member.getRole(),
                 member.getStatus(),
+                member.getAnswerTrue(),
+                member.getAnswerFalse(),
                 member.getCreatedAt(),
                 member.getUpdatedAt()
         );
