@@ -1,4 +1,4 @@
-package com.example.oxquiz.service;
+/*package com.example.oxquiz.service;
 
 import com.example.oxquiz.dto.MemberDto;
 import com.example.oxquiz.entity.Member;
@@ -85,9 +85,9 @@ public class MemberService {
         MemberDto dto = MemberDto.toDto(member);
         return Optional.of(dto);
     }
-}
+}*/
 
-/*package com.example.oxquiz.service;
+package com.example.oxquiz.service;
 import com.example.oxquiz.dto.MemberDto;
 import com.example.oxquiz.entity.*;
 import com.example.oxquiz.repository.MemberRepository;
@@ -136,5 +136,5 @@ public class MemberService {
     // 퀴즈 결과에 따라 회원의 정답 또는 오답 횟수를 누적합니다.
     @Transactional public void recordAnswer(Long id, boolean correct) { Member m = findEntity(id); if(correct) m.addCorrect(); else m.addWrong();
     }
-}*/
+}
 

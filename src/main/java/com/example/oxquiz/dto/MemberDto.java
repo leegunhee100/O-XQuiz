@@ -1,4 +1,4 @@
-package com.example.oxquiz.dto;
+/*package com.example.oxquiz.dto;
 
 import com.example.oxquiz.entity.Member;
 import com.example.oxquiz.entity.MemberStatus;
@@ -47,25 +47,26 @@ public class MemberDto {
                 member.getUpdatedAt()
         );
     }
+}*/
+
+package com.example.oxquiz.dto;
+import com.example.oxquiz.entity.Member;
+import com.example.oxquiz.entity.MemberStatus;
+import com.example.oxquiz.entity.RoleType;
+// 컨트롤러와 화면에 회원 정보를 전달하는 DTO입니다.
+// 비밀번호는 포함하지 않아 외부에 노출되지 않도록 합니다.
+public record MemberDto(Long id,
+                        String loginId,
+                        RoleType role,
+                        MemberStatus status) {
+    // Member 엔티티에서 필요한 정보만 골라 DTO를 만듭니다.
+    public static MemberDto from(Member m) {
+        return new MemberDto(
+                m.getId(),
+                m.getLoginId(),
+                m.getRole(),
+                m.getStatus());
+    }
 }
-// MemberController와 Member
-//package com.example.oxquiz.dto;
-//import com.example.oxquiz.entity.Member;
-//import com.example.oxquiz.entity.MemberStatus;
-//import com.example.oxquiz.entity.RoleType;
-//// 컨트롤러와 화면에 회원 정보를 전달하는 DTO입니다.
-//// 비밀번호는 포함하지 않아 외부에 노출되지 않도록 합니다.
-//public record MemberDto(Long id,
-//                        String loginId,
-//                        RoleType role,
-//                        MemberStatus status) {
-//    // Member 엔티티에서 필요한 정보만 골라 DTO를 만듭니다.
-//    public static MemberDto from(Member m) {
-//        return new MemberDto(
-//                m.getId(),
-//                m.getLoginId(),
-//                m.getRole(),
-//                m.getStatus());
-//    }
-//}
+
 

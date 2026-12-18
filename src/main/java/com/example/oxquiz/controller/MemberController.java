@@ -1,4 +1,4 @@
-package com.example.oxquiz.controller;
+/*package com.example.oxquiz.controller;
 
 import com.example.oxquiz.dto.MemberDto;
 import com.example.oxquiz.entity.RoleType;
@@ -127,9 +127,9 @@ public class MemberController {
         ra.addFlashAttribute("message", "비밀번호가 변경되었습니다.");
         return "redirect:/member/my-page";
     }
-}
+}*/
 
-/*
+
 package com.example.oxquiz.controller;
 
 import com.example.oxquiz.dto.MemberDto;
@@ -297,5 +297,3 @@ public class MemberController {
         return "redirect:/member/my-page";
     }
 }
-
- */
